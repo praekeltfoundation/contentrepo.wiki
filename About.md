@@ -1,1 +1,7 @@
+### **INTRODUCTION**
+
 Content Management Systems (CMS) have been geared towards content for web pages or rather content that is large in format. However, with the rise of instant messaging (IM), and the various IM platforms, managing content for a service across all platforms has yielded problems for content managers and engineers alike. It has become more expensive to maintain and inefficient. This product aims to solve these problems by creating a content repository that meets the needs of different platforms, content types and languages, giving admins an intuitive journey.
+
+### **BACKGROUND**
+
+Wagtail is a CMS that Praekelt.org has been using since 2015. It is built using Python and Django. A language and web framework we use as well. Wagtail is the CMS of choice for organisations such as National Health Service in the United Kingdom, Nasa, (Insert more name). Wagtail is reliable, easily customisable, has built in multiple language support and support of the open source community which results in quick release turnaround time. As an organisation we have used Wagtail for managing web content with many sites and languages in a single instance. Our challenge is now adding another layer of complexity that includes multiple content types as well i.e instant messaging content as well as web content and any future content types that may arise. By thinking about content types rather than platforms we create solutions more platforms in general and include future platforms that may arise in our thinking.
