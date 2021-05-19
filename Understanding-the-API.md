@@ -1,3 +1,27 @@
-The API only returns results for one platform at a time. If no platform is provided in the url path, it will return web content which is the default. If a platform is provided it will provide the title, subtitle and body for that platform.
+### Platforms
+The four platforms currently supported by the content repo are **Web**, **Whatsapp**, **Viber** and **Messenger**. The API only returns results for one platform at a time depending on which platform is requested.
 
-Web content is not paginated, however, viber, messenger and whatsapp content is. Each text field in the body counts as a message. To paginate through the message you can specify which message you would like in the request. The api will return a link for the previous message and the next message if they exist and handle validation. 
+### Requesting content for different platforms
+
+In order to retrieve content for a platform, the following endpoints are accepted
+
+`/api/v2/pages/<page-id>/?whatsapp=True`
+
+`/api/v2/pages/<page-id>/?viber=True`
+
+`/api/v2/pages/<page-id>/?messenger=True`
+
+If no platform is provided int he query string, the API will return the web content.
+
+_If a platform has been requested but has not been enabled on the CMS, the API will return web content_
+
+### Content Body Pagination
+For Whatsapp, Viber and Messenger, each text block in the CMS counts as 1 message. If no message index is sent in the query string, the API will return the first message. Below are examples for how to request specific messages.
+
+`/api/v2/pages/<page-id>/?whatsapp=True&message=1`
+
+`/api/v2/pages/<page-id>/?viber=True&message=4`
+
+`/api/v2/pages/<page-id>/?messenger=True&message=2`
+
+The content body that is returned will return the indexes of the previous and next messages as well, and None if no previous or next message.
