@@ -25,3 +25,14 @@ For Whatsapp, Viber and Messenger, each text block in the CMS counts as 1 messag
 `/api/v2/pages/<page-id>/?messenger=True&message=2`
 
 The content body that is returned will return the indexes of the previous and next messages as well, and None if no previous or next message.
+
+### Content Pages Pagination
+
+You can paginate content pages by adding a limit and and offset. The limit is the page size, and the offset is the amount to start from. For example:
+`/api/v2/pages/?offset=2&limit=2` will give the second page with 2 results,
+`/api/v2/pages/?offset=4&limit=2` will give the third page with 2 results
+
+### Content Pages Filtering
+`/api/v2/pages/?tag=relationships` will give all the articles that have been tagged for relationships
+
+
