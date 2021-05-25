@@ -29,7 +29,8 @@ The content body that is returned will return the indexes of the previous and ne
 ### Content Pages Pagination
 
 You can paginate content pages by adding a limit and and offset. The limit is the page size, and the offset is the amount to start from. For example:
-`/api/v2/pages/?offset=2&limit=2` will give the second page with 2 results,
+`/api/v2/pages/?offset=2&limit=2` will give the second page with 2 results
+
 `/api/v2/pages/?offset=4&limit=2` will give the third page with 2 results
 
 ### Content Pages Filtering
