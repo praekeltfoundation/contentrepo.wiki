@@ -37,4 +37,4 @@ You can paginate content pages by adding a limit and and offset. The limit is th
 ### Content Pages Filtering
 `/api/v2/pages/?tag=relationships` will give all the articles that have been tagged for relationships
 
-
+More information around fetching content from the API can be seen [here](https://docs.wagtail.io/en/stable/advanced_topics/api/v2/usage.html)
