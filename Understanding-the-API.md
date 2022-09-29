@@ -1,7 +1,10 @@
-### Platforms
+# Understanding the API
+
+## Platforms
+
 The four platforms currently supported by the content repo are **Web**, **Whatsapp**, **Viber** and **Messenger**. The API only returns results for one platform at a time depending on which platform is requested.
 
-### Requesting content for different platforms
+## Requesting content for different platforms
 
 In order to retrieve content for a platform, the following endpoints are accepted
 
@@ -15,7 +18,8 @@ If no platform is provided int he query string, the API will return the web cont
 
 _If a platform has been requested but has not been enabled on the CMS, the API will return web content_
 
-### Content Body Pagination
+## Content Body Pagination
+
 For Whatsapp, Viber and Messenger, each text block in the CMS counts as 1 message. If no message index is sent in the query string, the API will return the first message. Below are examples for how to request specific messages.
 
 `/api/v2/pages/<page-id>/?whatsapp=True&message=1`
@@ -26,7 +30,7 @@ For Whatsapp, Viber and Messenger, each text block in the CMS counts as 1 messag
 
 The content body that is returned will return the indexes of the previous and next messages as well, and None if no previous or next message.
 
-### Content Pages Pagination
+## Content Pages Pagination
 
 You can paginate content pages by adding a limit and and offset. The limit is the page size, and the offset is the amount to start from. For example:
 
@@ -34,7 +38,14 @@ You can paginate content pages by adding a limit and and offset. The limit is th
 
 `/api/v2/pages/?offset=4&limit=2` will give the third page with 2 results
 
-### Content Pages Filtering
+## Content Pages Filtering
+
 `/api/v2/pages/?tag=relationships` will give all the articles that have been tagged for relationships
 
 More information around fetching content from the API can be seen [here](https://docs.wagtail.io/en/stable/advanced_topics/api/v2/usage.html)
+
+## Next Prompts
+
+## Triggers
+
+## Related Pages
