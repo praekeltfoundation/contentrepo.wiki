@@ -1,13 +1,3 @@
-<style type="text/css">
-    .td {
-    border-right: 1px solid black;
-    }
-    table th {
-   text-align:center;
-   padding:5px;
-  }
-</style>
-
 # Importing and Exporting Content
 
 ## Import content
