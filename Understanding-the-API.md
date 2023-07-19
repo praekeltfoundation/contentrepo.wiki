@@ -14,9 +14,9 @@ In order to retrieve content for a platform, the following endpoints are accepte
 
 `/api/v2/pages/<page-id>/?messenger=True`
 
-If no platform is provided int he query string, the API will return the web content.
+If no platform is provided in the query string, the API will return the web content.
 
-_If a platform has been requested but has not been enabled on the CMS, the API will return web content_
+_If a platform has been requested but has not been enabled on the CMS no content will be returned_
 
 ## Content Body Pagination
 
