@@ -9,3 +9,5 @@ This view is managed in `home/wagtail_hooks.py` under the class `ContentPageAdmi
 The content sheet in this view can also be exported to either `XLSX` or `CSV` format. The export logic resides in the `home/content_import_export.py` and is further discussed in [Export ContentPage](#export-contentpage).
 
 The custom spreadsheet export logic is implemented by adding a `CustomIndexView` in `home/views.py`. This index view then makes use of the `SpreadsheetExportMixin` in `home/mixins.py`, which implements the custom export logic for the CSV and XLSX formats, by calling the methods defined in `home/content_import_export.py`
+
+There is also an "Import" button, which facilitates importing exported CSV and XLSX files. The import logic can be found in `home/import_content_pages.py`, which is called by the `ContentUploadView` defined in `home/views.py`. Import is further discussed in [Import Content](#import-content)
