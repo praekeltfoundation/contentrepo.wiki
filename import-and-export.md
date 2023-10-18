@@ -2,28 +2,28 @@
 
 ## Import content
 
-Content can be imported in XLSX or CSV format. The importer has the option to purge all content, this will delete all `ContentPage` and `ContentPageIndex` objects from the database and replace them with the rows of the content sheet that is uploaded.
+Content can be imported in XLSX or CSV format. The importer has the option to purge all content, this will delete all `ContentPage` and `ContentPageIndex` objects from the database and replace them with the rows of the content sheet that is uploaded. This will ensure that only the content in the import file is present after the import, which allows you to delete rows from the content sheet, and have that change be reflected after import.
 
-The XLSX format is exported with a side panel, this side panel is dynamically generated in the import and is removed dynamically. This is done by looking for the column in which the "messages" column header is located. The XLSX is exported with two rows of headers, the "messages" header will be located in the 2nd row. If there is no side panel, the import will not attempt to remove any columns.
+The excel document and the CSV will have header rows that look like
 
 <table>
     <thead>
         <tr>
             <th></th>
-            <th colspan="3">Structure</th><th class=td></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th>
-        </tr>
-        <tr>
-            <th></th>
-            <th>1</th>
-            <th>2</th>
-            <th>3</th>
-            <th class=td>Message</th>
+            <th>structure</th>
+            <th>message</th>
+            <th>page_id</th>
+            <th>slug</th>
             <th>parent</th>
             <th>web_title</th>
             <th>web_subtitle</th>
             <th>web_body</th>
             <th>whatsapp_title</th>
             <th>whatsapp_body</th>
+            <th>whatsapp_template_name</th>
+            <th>whatsapp_template_category</th>
+            <th>variation_title</th>
+            <th>variation_body</th>
             <th>messenger_title</th>
             <th>messenger_body</th>
             <th>viber_title</th>
@@ -34,6 +34,7 @@ The XLSX format is exported with a side panel, this side panel is dynamically ge
             <th>triggers</th>
             <th>locale</th>
             <th>next_prompt</th>
+            <th>buttons</th>
             <th>image_link</th>
             <th>doc_link</th>
             <th>media_link</th>
@@ -41,12 +42,6 @@ The XLSX format is exported with a side panel, this side panel is dynamically ge
         </tr>
     </thead>
 </table>
-
-The CSV format has no side panel and only has one header row.
-
-```csv
-parent,web_title,web_subtitle,web_body,whatsapp_title,whatsapp_body,messenger_title,messenger_body,viber_title,viber_body,translation_tag,tags,quick_replies,triggers,locale,next_prompt,image_link,doc_link,media_link,related_pages
-```
 
 The importer iterates over each row of the sheet. If the row does not have a `parent`, `web_body`, `whatsapp_body` and `messenger_body`, the page created will be a `ContentPageIndex`, and it will be added under the `HomePage` with the same locale.
 
