@@ -43,14 +43,19 @@ The excel document and the CSV will have header rows that look like
     </thead>
 </table>
 
-The importer iterates over each row of the sheet. If the row does not have a `parent`, `web_body`, `whatsapp_body` and `messenger_body`, the page created will be a `ContentPageIndex`, and it will be added under the `HomePage` with the same locale.
+The importer iterates over each row of the sheet. If the row has a `web_title`, but does not have a `parent`, `web_body`, `whatsapp_body`, `messenger_body`, and `viber_body`, the page created will be a `ContentPageIndex`, and it will be added under the `HomePage` with the specified locale.
 
-If there is no `web_title` field in the row, the row will be skipped and not considered.
+If there is a `web_title`, then the page is created as a `ContentPage`.
 
-If the row has content and is not one of the two above cases, the row is cleaned by stringifying the content and striping any trailing white spaces.
-The messages are then extracted and added to the `ContentPage` object along with their images, documents and media.
-The contentpage then gets allocated tags, quick replies, triggers, the parent page
-and we set the `translation_key` to match the `translation_tag`.
+If there is no `web_title`, but there is a `variation_body`, then it is created as a variation message to the last whatsapp message for the ContentPage specified by the row's slug.
+
+If there is no `web_title` and no `variation_body`, but there are either `whatsapp_body`, `messenger_body`, or `viber_body`, then it is added as a message to the `ContentPage` specified by the row's `slug`.
+
+All values are stripped of leading and trailing whitespace before being imported.
+
+Images, documents, and media are not currently imported.
+
+The `page_id` row is ignored on import. The `slug` is used to find the existing content page when importing. This is done to ensure that content can be reliably imported across different instances of ContentRepo, that may have different page IDs for the same piece of content. As such, it is enforced that slugs are unique.
 
 ## Export ContentPage
 
