@@ -1,5 +1,41 @@
 # Importing and Exporting Content
 
+## Fields
+The exporter will export content with the following fields, and the importer expects these fields to be present:
+
+|Field name|Field description|
+|----------|-----------------|
+|structure|This shows where in the nested structure this content is found. The importer doesn't use this information, it infers it through the `parent` field, but it is helpful to identify where this content fits in the nested structure when viewing the document|
+|message|This is a number representing which message in the content page this row is for. It is used when a content page has multiple messages, which get spread across multiple rows|
+|page_id|The ID of this content page in the database. This isn't used in the import, the `slug` field is used instead as a unique identifier for a page|
+|slug|The slug of the page. This is used to uniquely identify the page. During an import, if a page with the same slug is found, it is overwritten instead of a new page being added|
+|parent|The title of the parent of this page|
+|web_title|The title of the web portion of this page|
+|web_subtitle|The subtitle of the web portion of this page|
+|web_body|The body of the web portion of this page|
+|whatsapp_title|The title of the whatsapp portion of this page|
+|whatsapp_body|The body of the whatsapp portion of this page. If there are multiple whatsapp messages for a page, they are placed in separate rows|
+|whatsapp_template_name|If this page is a whatsapp template, the name of that template|
+|whatsapp_template_category|The category of WhatsApp template|
+|example_values|If this is a whatsapp template with variables, example values for those variables. Comma separated list|
+|variation_title|If this message has any whatsapp variations, then this is the identifier for which user profiles this variation is appropriate for. It has the format of the type and value separated by a colon, with multiple of these separated by commas. eg `gender: male, relationship: single`|
+|variation_body|The body of this whatsapp variation message. If there are multiple variation messages, they are added as multiple rows|
+|messenger_title|The facebook messenger title|
+|messenger_body|The facebook messenger body. If there are multiple messages, they are put as additional rows|
+|viber_title|The viber title|
+|viber_body|The viber body. If there are multiple messages, they are put as additional rows|
+|translation_tag|The translation key. This is used to link translations together. Two pages with the same translation key are considered translations of each other|
+|tags|A comma separated list of tags|
+|quick_replies|A comma separated list of quick replies|
+|triggers|A comma separated list of triggers|
+|locale|The language that this content is in|
+|next_prompt|The button text to see the next whatsapp message in this content page|
+|buttons|A [JSON](https://www.rfc-editor.org/rfc/rfc8259) serialisation of the whatsapp buttons for this message. It is an array of objects, each objects having the keys "type", which can be "next_prompt" or "go_to_page", and "title", which is the text for the button. Additionally, the "go_to_page" button type has a "slug" key, which is the slug of the page that it refers to. eg. `[{"type": "next_prompt", "title": "Next"}, {"type": "go_to_page", "title": "See more", "slug": "more-info"}]`|
+|image_link| The link for the first image across the content types. Not imported|
+|doc_link| The link for the whatsapp document. Not imported|
+|media_link| The link for the whatsapp media. Not imported|
+|related_pages|A comma separated list of slugs for pages that are related to this one|
+
 ## Import content
 
 To import content, in the admin UI select `ContentPages` from the left panel, and select the `Import` button. You will be presented with a form with the following fields:
