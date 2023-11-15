@@ -9,7 +9,7 @@ This workflow aims to streamline the process of designing flows, managing conten
 This is a suggested workflow for integrating all 3 of:
 - Figma for designing the flows and describing the business logic and validation,
 - ContentRepo for storing the content of the messages in these flows, and
-- whatever flow engine implementing the flows, using the ContentRepo API to fetch the content.
+- whatever flow engine implementing the flows, eg. RapidPro, flow interop, Turn Stacks, using the ContentRepo API to fetch the content.
 
 # Workflow
 
