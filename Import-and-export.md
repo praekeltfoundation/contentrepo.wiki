@@ -20,6 +20,10 @@ The exporter will export content with the following fields, and the importer exp
 |example_values|If this is a whatsapp template with variables, example values for those variables. Comma separated list|
 |variation_title|If this message has any whatsapp variations, then this is the identifier for which user profiles this variation is appropriate for. It has the format of the type and value separated by a colon, with multiple of these separated by commas. eg `gender: male, relationship: single`|
 |variation_body|The body of this whatsapp variation message. If there are multiple variation messages, they are added as multiple rows|
+|sms_title|The SMS title|
+|sms_body|The SMS body. If there are multiple messages, they are put as additional rows|
+|ussd_title|The USSD title|
+|ussd_body|The USSD body. If there are multiple messages, they are put as additional rows|
 |messenger_title|The facebook messenger title|
 |messenger_body|The facebook messenger body. If there are multiple messages, they are put as additional rows|
 |viber_title|The viber title|
