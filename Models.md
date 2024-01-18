@@ -4,9 +4,9 @@ Contentrepo makes use of some custom models.
 
 ## Content Pages
 
-The `ContentPage` is a page model in the homepage app. The content page is made up of six tabs. These tabs are defined in a `TabbedInterface` object and are listed as `ObjectLists`. The tabs are `web`, `whatsapp`, `messenger`, `viber`, `promote`, and `settings`. The `web`, `whatsapp`, `messenger` and `viber` tabs all have titles and bodies. The bodies contain both text and images. Whatsapp bodies also contain documents, media and `next_prompt`. The `web` tab also has a subtitle field and the `whatsapp` tab has the option to be a whatsapp template.
+The `ContentPage` is a page model in the homepage app. The content page is made up of six tabs. These tabs are defined in a `TabbedInterface` object and are listed as `ObjectLists`. The tabs are `web`, `whatsapp`, `messenger`, `sms`, `ussd`, `viber`, `promote`, and `settings`. The `web`, `whatsapp`, `sms`, `ussd`, `messenger` and `viber` tabs all have titles and bodies. The bodies contain both text and images. Whatsapp bodies also contain documents, media and `next_prompt`. The `web` tab also has a subtitle field and the `whatsapp` tab has the option to be a whatsapp template.
 
-The `ContentPage` has `body` (web body), `whatsapp_body`, `viber_body` and `messenger_body` attributes that the content can be accessed on. These attributes are all `StreamValue` objects.
+The `ContentPage` has `body` (web body), `whatsapp_body`, `sms_body`, `ussd_body`,`viber_body` and `messenger_body` attributes that the content can be accessed on. These attributes are all `StreamValue` objects.
 
 The promote tab has the promote panels that are present in the base `Page` object in wagtail but is extended by adding `tags`, `triggers`, `quick_replies`, `rating` and `related_pages`, all of which are discussed in the next section [Quick Replies, Triggers and Tags](#quick-replies-triggers-and-tags).
 
