@@ -1,8 +1,8 @@
 # Contentrepo ContentPages View
 
-The ContentPages  view is a spreadsheet view that shows a spreadsheet view of the `ContentPage` objects in the Contentrepo. This gives the user a good overview of all the content currently available on the Contentrepo. You can find it by clicking "ContentPages" in the left sidebar, or by navigating to "/admin/home/contentpage/".
+The ContentPages view is a spreadsheet view that shows a spreadsheet view of the `ContentPage` objects in the Contentrepo. This gives the user a good overview of all the content currently available on the Contentrepo. You can find it by clicking "ContentPages" in the left sidebar, or by navigating to "/admin/home/contentpage/".
 
-The view has the headings `Slug`, `Title`, `Web Body`, `Subtitle`, `Whatsapp Body`, `Messenger Body`, `Quick Replies`, `Triggers` `Tags`, `Related pages`, `Parent`.
+The view has the headings `Slug`, `Title`, `Web Body`, `Subtitle`, `Whatsapp Body`, `Messenger Body`, `SMS Body`, `USSD Body`, `Quick Replies`, `Triggers` `Tags`, `Related pages`, `Parent`.
  
 This view is managed in `home/wagtail_hooks.py` under the class `ContentPageAdmin`, which is a `ModelAdmin` with methods to convert the object's attributes to string.
 
