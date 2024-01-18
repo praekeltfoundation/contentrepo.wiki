@@ -72,6 +72,10 @@ The excel document and the CSV will have header rows that look like
             <th>whatsapp_template_category</th>
             <th>variation_title</th>
             <th>variation_body</th>
+            <th>sms_title</th>
+            <th>sms_body</th>
+            <th>ussd_title</th>
+            <th>ussd_body</th>
             <th>messenger_title</th>
             <th>messenger_body</th>
             <th>viber_title</th>
@@ -91,13 +95,13 @@ The excel document and the CSV will have header rows that look like
     </thead>
 </table>
 
-The importer iterates over each row of the sheet. If the row has a `web_title`, but does not have a `parent`, `web_body`, `whatsapp_body`, `messenger_body`, and `viber_body`, the page created will be a `ContentPageIndex`, and it will be added under the `HomePage` with the specified locale.
+The importer iterates over each row of the sheet. If the row has a `web_title`, but does not have a `parent`, `web_body`, `whatsapp_body`, `messenger_body`, `viber_body`, `sms_body` or `ussd_body` the page created will be a `ContentPageIndex`, and it will be added under the `HomePage` with the specified locale.
 
 If there is a `web_title`, then the page is created as a `ContentPage`.
 
 If there is no `web_title`, but there is a `variation_body`, then it is created as a variation message to the last whatsapp message for the ContentPage specified by the row's slug.
 
-If there is no `web_title` and no `variation_body`, but there are either `whatsapp_body`, `messenger_body`, or `viber_body`, then it is added as a message to the `ContentPage` specified by the row's `slug`.
+If there is no `web_title` and no `variation_body`, but there are either `whatsapp_body`, `messenger_body`, `viber_body`, `sms_body` or `ussd_body` then it is added as a message to the `ContentPage` specified by the row's `slug`.
 
 All values are stripped of leading and trailing whitespace before being imported.
 
@@ -109,10 +113,10 @@ The `page_id` row is ignored on import. The `slug` is used to find the existing 
 
 To perform an export, in the Admin UI, select `ContentPages`. You will see a button on the top right for `Download XLSX`. If you want CSV format instead, click the dropdown arrow next to this button, and select `Download CSV`.
 
-The export creates a CSV or XLSX file in the same format that the importer expects.
+The export creates a CSV or XLSX file in the same format the importer expects.
 
 The XLSX has additional styling, layout, and frozen panels added to it, but otherwise is identical to the CSV format.
 
-The export works by going through all the locales, and getting the home page for each locale. Then it does a breadth first search on each home page, exporting each page as a row as it goes through. For content pages with multiple messages, each additional message is added as an extra row to the export.
+The export works by going through all the locales and getting the home page for each locale. Then it does a breadth-first search on each home page, exporting each page as a row as it goes through. For content pages with multiple messages, each additional message is added as an extra row to the export.
 
-The export logic can be found in `home/export_content_pages.py`. `ExportRow` is a class that represents one row in the export. `ContentExporter` is responsible for reading from the database, and creating a resulting list of ExportRows. `ExportWriter` receives a list of ExportRows, and is resposible for writing it as either CSV or XLSX format.
+The export logic can be found in `home/export_content_pages.py`. `ExportRow` is a class that represents one row in the export. `ContentExporter` is responsible for reading from the database, and creating a resulting list of ExportRows. `ExportWriter` receives a list of ExportRows, and is responsible for writing it in either CSV or XLSX format.
