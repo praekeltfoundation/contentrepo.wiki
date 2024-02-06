@@ -73,6 +73,7 @@ The excel document and the CSV will have header rows that look like
             <th>whatsapp_template_category</th>
             <th>variation_title</th>
             <th>variation_body</th>
+            <th>list_items</th>
             <th>sms_title</th>
             <th>sms_body</th>
             <th>ussd_title</th>
