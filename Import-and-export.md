@@ -39,6 +39,7 @@ The exporter will export content with the following fields, and the importer exp
 |doc_link| The link for the whatsapp document. Not imported|
 |media_link| The link for the whatsapp media. Not imported|
 |related_pages|A comma separated list of slugs for pages that are related to this one|
+|list_items|This is a whatsapp template with list messages they are comma separated list|
 
 ## Import content
 
