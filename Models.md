@@ -12,6 +12,10 @@ The promote tab has the promote panels that are present in the base `Page` objec
 
 The settings tab also extends the existing `Page` settings in wagtail. The extension covers boolean fields that allow the admins to enable and disable the different platforms.
 
+## Ordered Content Sets
+
+Ordered Content Sets can have revisions and drafts. You can save changes as a draft allowing it to be reviewed before being published live.
+
 ## Quick Replies, Triggers and Tags
 
 All four of these fields are created using Django's taggit module.
