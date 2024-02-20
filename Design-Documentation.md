@@ -1,4 +1,4 @@
-Please view the full Design Documentation section on the Portfolio Sites pages for more detail
+Please view the full [Design Documentation Section](https://sites.google.com/praekelt.org/portfolio-projects/platform/content-repo/design-documentation) on the Portfolio Sites pages for more detail
 
 ## High-level Content Structure Diagram
 
