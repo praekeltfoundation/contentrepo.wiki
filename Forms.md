@@ -19,7 +19,7 @@ These fields are used to identify this Form.
 | Tags | Tags are used to organize Forms. They can also be used to customize which Form to send to a user, based on matching the user's profile to the tags on the forms. It is not required. |
 
 ## Results
-These fields control what happens after the user as completed all of the questions on the Form.
+These fields control what happens after the user has completed all of the questions on the Form.
 | Name | Description |
 | ---- | ----------- |
 | High result page | This is the content page that we show the user if their answers categorize them as high risk. It is optional. |
