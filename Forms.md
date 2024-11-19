@@ -43,7 +43,7 @@ All questions have the following fields:
 | ---- | ----------- |
 | Question | the text for the question that we want to ask the user |
 | Explainer | the text to send to the user if they want to know why we are asking them this question |
-| Semantic ID | This is an ID that is per-form unique. It is used to uniquely identify the question within the current form. It is the same across locales, and so it should not be translated, and can be used to know which question this is independent of the question text. It is used when analysing the data, and displaying the results on dashboards. |
+| Semantic ID | This is an ID that is per-form unique. It is used to uniquely identify the question within the current form. It is the same across locales, and so it should not be translated, and can be used to know which question this is independent of the question text. It is used when analysing the data, and displaying the results on dashboards. By convention, we always have the question semantic ID be in [snake_case](https://en.wikipedia.org/wiki/Snake_case), e.g. `diet_changes` |
 
 #### Categorical question
 This is used if we want the user to select a single response from a predefined set of possible answers.
@@ -62,7 +62,7 @@ Each answer represents one item of the list of possible answers for a question. 
 | ---- | ----------- |
 | Answer | This is the text that is shown to the user for this answer choice |
 | Score | This is the amount that is added to the user's total score for this form if they choose this choice |
-| Semantic ID | This is an ID that is per-question unique. It is used to identify this answer within the current question. It is the same across locales, and so it should not be translated, and it is used to know which answer this is independent of the answer text that is shown to the user. It is used when analysing the data, and displaying the results on dashboards. |
+| Semantic ID | This is an ID that is per-question unique. It is used to identify this answer within the current question. It is the same across locales, and so it should not be translated, and it is used to know which answer this is independent of the answer text that is shown to the user. It is used when analysing the data, and displaying the results on dashboards. By convention, we use a human-readable format, e.g. `Strongly agree`|
 
 #### Multi-select question
 This is similar to the Categorical question, and has the same fields, but allows the user to select more than one answer as their response to the question.
