@@ -77,3 +77,36 @@ The exporter will export content with the following fields, and the importer exp
 |media_link| The link for the whatsapp media. Not imported|
 |related_pages|A comma separated list of slugs for pages that are related to this one|
 |footer|The text to place in the footer of the whatsapp message.|
+
+# Importing and Exporting Ordered Content Sets
+This features allows you to bulk import and export ordered content sets in Excel (.xlsx) and comma-separated value (.csv) file format.
+
+## Importing
+On the ordered content set list page, click the import button. You will then be presented with the following fields:
+|Name|Description|
+|----|-----------|
+|File|The file that you want to upload, that contains the details of the ordered content set|
+|File type|The type of the file that you want to upload, either CSV or Excel|
+|Purge|Whether to delete all existing ordered content sets before creating the ones specified in the file. This option is for if your upload file contains all the ordered content sets in the CMS, and is useful if you want to ensure that deleted rows in the file result in those ordered content sets being deleted from the CMS|
+
+After starting the upload, you will be presented with a progress bar. When the import is done, you will either be presented with a success message, or an error message. Hopefully the error message is useful enough for you to fix the import file and try again. If not, please contact engineering to investigate the error, and ensure that there's a useful error message if this issue happens again.
+
+If an import has an error or breaks, the data in the CMS will contain how far the import completed successfully, it will not be rolled back in the case of an error like content pages.
+
+## Exporting
+In the ordered content set list view, you can click the "Download XLSX" button to perform an export in Excel format. For CSV format, click the arrow to the right of that button, and when the drop-down opens select the "Download CSV" button.
+
+The export creates files in the same format that the importer expects.
+
+## Fields
+These are the fields that the importer expects and the exporter exports
+
+|Name|Description|
+|----|-----------|
+|Name|The name of the ordered content set|
+|Profile Fields|This is a comma separated list of the profile fields that are applicable for this ordered content set. Each item is separated by a comma, and each item contains the field name and field value, separated by a colon. e.g. `gender:male, relationship:single`|
+|Page Slugs|This is a comma separated list of the slugs for all of the pages contained in the ordered content set, in order. These pages must exist in the CMS when importing|
+|Time|This is the relative time for each of the content pages, in a comma separated list, e.g. `5, 10`|
+|Unit|This is the unit for the relative time for each of the content pages, in a comma separated list, e.g. `minutes, days`|
+|Before Or After|This is whether the relative time is before or after for each of the content pages, in a comma separated list, e.g. `before, after`|
+|Contact Field|This is the contact field that the relative time is evaluated against, for each of the content pages, in a comma separated list, e.g. `signup, edd`
