@@ -110,3 +110,57 @@ These are the fields that the importer expects and the exporter exports
 |Unit|This is the unit for the relative time for each of the content pages, in a comma separated list, e.g. `minutes, days`|
 |Before Or After|This is whether the relative time is before or after for each of the content pages, in a comma separated list, e.g. `before, after`|
 |Contact Field|This is the contact field that the relative time is evaluated against, for each of the content pages, in a comma separated list, e.g. `signup, edd`
+
+# Importing and Exporting Forms/Assessments
+This features allows you to bulk import and export forms/assessments in Excel (.xlsx) and comma-separated value (.csv) file format.
+
+## Importing
+On the assessments list page, click the import button. You will then be presented with the following fields:
+|Name|Description|
+|----|-----------|
+|File|The file that you want to upload, that contains the details of the assessments|
+|File type|The type of the file that you want to upload, either CSV or Excel|
+|Purge|Whether to delete all existing assessments before creating the ones specified in the file. This option is for if your upload file contains all the assessments in the CMS, and is useful if you want to ensure that deleted rows in the file result in those assessments being deleted from the CMS|
+|Locale|Whether to upload all of the locales that are present in the import file, or to filter and only import a subset of the import file that matches the selected locale. Keep in mind that purge deletes all locales, independent of what is selected on this option.|
+
+After starting the upload, you will be presented with a progress bar. When the import is done, you will either be presented with a success message, or an error message. Hopefully the error message is useful enough for you to fix the import file and try again. If not, please contact engineering to investigate the error, and ensure that there's a useful error message if this issue happens again.
+
+If an import has an error, the data in the CMS will be reverted to its original state before the import started, similar to content pages.
+
+Each row represents a single question in an assessment. The fields that are assessment-specific and not question-specific are repeated in each row.
+
+## Exporting
+In the assessments list view, you can click the "Download XLSX" button to perform an export in Excel format. For CSV format, click the arrow to the right of that button, and when the drop-down opens select the "Download CSV" button.
+
+The export creates files in the same format that the importer expects.
+
+Each question is on a separate row, with the fields that are the same for all questions in an assessment repeated.
+
+## Fields
+These are the fields that the importer expects and the exporter exports
+
+|Name|Description|
+|----|-----------|
+|title|The human-readable title for the assessment|
+|question_type|The type of question, e.g. `freetext_question` or `categorical_question`|
+|tags|A comma-separated list of tags, e.g. `assessment,locus_of_control`|
+|slug|Combined with the locale, this forms the unique identifier for this assessment|
+|version|The version of this assessment. This is used during data analysis, to ensure that we do not compare user responses when they have different meanings, because the assessment had significant changes|
+|locale|The locale of the questions and answers. This is in code format, not display format like content pages, e.g.`en`|
+|high_result_page|The slug of the content page that is displayed to the user if their resulting score is categorized as high risk. This page must exist|
+|high_inflection|The percentage that if the user scores at or above, categorizes them as high risk|
+|medium_result_page|The slug of the content page that is displayed to the user if their resulting score is categorized as medium risk. This page must exist|
+|medium_inflection|The percentage that if the user scores at or above, but below high_inflection, categorizes them as medium risk. Any percentage below this categorizes the user as low risk|
+|low_result_page|The slug of the content page that is displayed to the user if their resulting score is categorized as low risk. This page must exist|
+|skip_threshold|The maximum number of questions that can be skipped, before the user is shows the skip_high_result_page instead of their risk category result page|
+|skip_high_result_page|The slug of the content page that is displayed to the user if they skip at or above the number of questions specified in the skip_threshold. This page must exist|
+|generic_error|If the specific question doesn't have an error specified, and the user enters invalid input, this error message will be used|
+|question|The question text that will be asked of the user|
+|explainer|Text that can be shown to the user if they enquire why we are asking this question|
+|error|Question-specific error if the user enters an invalid response|
+|min|Used for integer question types, the minimum value that the user can enter|
+|max|Used for integer question types, the maximum value that the user can enter|
+|answers|Used for categorical and multi-select question types. A comma separated list of possible answers that a user can choose|
+|scores|Used for categorical and multi-select question types. A comma separated list of scores, one for each possible answer|
+|answer_semantic_ids|Used for categorical and multi-select question types. A comma separated list of IDs, one for each possible answer, that must be unique per question. These are used for storing user results, and remain the same across all translations. e.g. `Agree,Not sure,Disagree`|
+|question_semantic_id|An identifier for this question, it is unique per assessment. This is used for storing user results, and remains the same across all translations. e.g. `age`.
