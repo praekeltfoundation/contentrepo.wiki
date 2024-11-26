@@ -103,6 +103,8 @@ These are the fields that the importer expects and the exporter exports
 
 |Name|Description|
 |----|-----------|
+|Slug|The slug of the ordered content set. This along with locale is used to uniquely identify the ordered content set. During an import, if an ordered content set with the same slug and locale is found, it is overwritten instead of a new ordered content set being added|
+|Locale|The language that this content is in. This is in code format (e.g. en) and not in display format _English_|
 |Name|The name of the ordered content set|
 |Profile Fields|This is a comma separated list of the profile fields that are applicable for this ordered content set. Each item is separated by a comma, and each item contains the field name and field value, separated by a colon. e.g. `gender:male, relationship:single`|
 |Page Slugs|This is a comma separated list of the slugs for all of the pages contained in the ordered content set, in order. These pages must exist in the CMS when importing|
