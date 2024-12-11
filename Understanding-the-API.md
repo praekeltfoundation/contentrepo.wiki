@@ -1,5 +1,7 @@
 # Understanding the API
 
+The API is implemented on top of Wagtail's API, [documentation can be found here](https://docs.wagtail.org/en/latest/advanced_topics/api/v2/usage.html)
+
 ## Platforms
 
 The four platforms currently supported by the content repo are **Web**, **Whatsapp**, **Viber** and **Messenger**. The API only returns results for one platform at a time depending on which platform is requested.
@@ -51,6 +53,35 @@ You can paginate content pages by adding a limit and an offset. The limit is the
 `/api/v2/pages/?tag=relationships` will give all the articles that have been tagged for relationships
 
 More information about fetching content from the API can be seen [here](https://docs.wagtail.io/en/stable/advanced_topics/api/v2/usage.html)
+
+## Content page fields
+All content pages have the following fields:
+|Name|Description|
+|----|-----------|
+|id|The database identifier for the content page|
+|meta|The metadata for the page. See the Metadata fields section for more details|
+|title|The title of the content to display to the user. This changes depending on the channel|
+|subtitle|The subtitle to display to the user. This is only present for the web channel type|
+|body|The body of the content to show to the user. This differs depending on the channel type|
+|tags|The tags of the content page, as strings in an array. Used to organise and classify pages|
+|triggers|The keywords that should trigger this content page, as strings in an array|
+|quick_replies|(deprecated) The buttons that should be displayed with the content|
+|related_pages|A list of pages that are related to this one|
+
+### Metadata fields
+|Name|Description|
+|----|-----------|
+|type|The database model for this page, `home.ContentPage` for content pages|
+|detail_url|The API URL for this page's details|
+|html_url|The URL for the web version of this content|
+|slug|This, together with the locale, form the unique identifier for this page|
+|show_in_menus|String that's "true" or "false". Whether or not to show in menus|
+|seo_title|Title to use for SEO|
+|search_description|Description to use for SEO|
+|first_published_at|Timestamp of when this page was first published|
+|alias_of|Details of the page this is an alias of, otherwise null|
+|parent|The details of this page's parent. Contains the ID, title, and in the "meta" key the type and html URL|
+|locale|The language code for the locale of this page|
 
 ## Next Prompts
 
