@@ -69,6 +69,7 @@ All content pages have the following fields:
 |related_pages|A list of pages that are related to this one|
 
 ### Metadata fields
+These are the fields that fall under the `meta` field.
 |Name|Description|
 |----|-----------|
 |type|The database model for this page, `home.ContentPage` for content pages|
@@ -82,6 +83,21 @@ All content pages have the following fields:
 |alias_of|Details of the page this is an alias of, otherwise null|
 |parent|The details of this page's parent. Contains the ID, title, and in the "meta" key the type and html URL|
 |locale|The language code for the locale of this page|
+
+### WhatsApp body fields
+If you've requested the WhatsApp content for the content page, the body field will contain the following fields:
+|Name|Description|
+|----|-----------|
+|message|Which number this is. Only one message is shown per request, and the `message` query parameter controls which one|
+|next_message|The message number for the next message, if there is one, else `null`|
+|previous_message|The message number for the previous message, if there is one, else `null`|
+|total_messages|The total number of WhatsApp messages present in this content page|
+|text|This object contains the content of the WhatsApp message|
+|text.image|The integer ID of the image linked to this message, else `null`|
+|text.media|The integer ID of the media linked to this message, else `null`|
+|text.footer|A string containing the message footer|
+|text.buttons|A list of objects representing buttons. |
+
 
 ## Next Prompts
 
