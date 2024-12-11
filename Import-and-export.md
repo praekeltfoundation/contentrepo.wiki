@@ -71,7 +71,7 @@ The exporter will export content with the following fields, and the importer exp
 |triggers|A comma separated list of triggers|
 |locale|The language that this content is in. This is in display format (e.g. `English`), not code format (e.g. `eng`)|
 |next_prompt|The button text to see the next whatsapp message in this content page. This is deprecated in favour of `next_message` buttons|
-|buttons|A [JSON](https://www.rfc-editor.org/rfc/rfc8259) serialisation of the whatsapp buttons for this message. It is an array of objects, each objects having the keys "type", which can be "next_message" or "go_to_page", and "title", which is the text for the button. Additionally, the "go_to_page" button type has a "slug" key, which is the slug of the page that it refers to. eg. `[{"type": "next_message", "title": "Next"}, {"type": "go_to_page", "title": "See more", "slug": "more-info"}]`|
+|buttons|A [JSON](https://www.rfc-editor.org/rfc/rfc8259) serialisation of the whatsapp buttons for this message. It is an array of objects, each object having the keys "type" (can be "next_message", "go_to_page", or "go_to_form"), "title" (button text), and for "go_to_page" or "go_to_form" types, a "slug" key specifying the destination page or form. Example: `[{"type": "next_message", "title": "Next"}, {"type": "go_to_page", "title": "See more", "slug": "more-info"}, {"type": "go_to_form", "title": "Take Assessment", "slug": "risk-assessment"}]`|
 |image_link| The link for the first image across the content types. Not imported|
 |doc_link| The link for the whatsapp document. Not imported|
 |media_link| The link for the whatsapp media. Not imported|
