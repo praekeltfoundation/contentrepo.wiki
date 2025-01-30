@@ -77,6 +77,7 @@ The exporter will export content with the following fields, and the importer exp
 |media_link| The link for the whatsapp media. Not imported|
 |related_pages|A comma separated list of slugs for pages that are related to this one|
 |footer|The text to place in the footer of the whatsapp message.|
+|language_code|The code of the language that this content is in. This is in display format (e.g. `en`)
 
 # Importing and Exporting Ordered Content Sets
 This features allows you to bulk import and export ordered content sets in Excel (.xlsx) and comma-separated value (.csv) file format.
