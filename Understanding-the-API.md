@@ -1,120 +1,117 @@
-# Understanding the API
+# Understanding the V3 API
 
 The API is implemented on top of Wagtail's API, [documentation can be found here](https://docs.wagtail.org/en/latest/advanced_topics/api/v2/usage.html)
 
-## Platforms
+The V3 API was developed to clean up and simplify the API, add support the new Standalone Whatsapp Templates functionality, while keeping the [V2 API](Understanding-the-V2-API.md) functioning as normal in parallel. The V2 API is still available at the moment, but it will be deprecated at some point in the future.
 
-The four platforms currently supported by the content repo are **Web**, **Whatsapp**, **Viber** and **Messenger**. The API only returns results for one platform at a time depending on which platform is requested.
+For now, the V3 API only supports the `/pages/` and the new `/whatsapptemplates/` endpoints.
 
-## Requesting content for different platforms
+## Core Changes
+- Remove uneccessary fields and complicated structures
+- Use Slugs instead of IDs
+- Rename fields or parameters or data structures to better reflect their purpose
 
-In order to retrieve content for a platform, the following endpoints are accepted
 
-`/api/v2/pages/<page-id>/?whatsapp=True`
+### QA / Return Drafts
 
-`/api/v2/pages/<page-id>/?viber=True`
+In the V2 API there is an undocumented `?qa=<true-or-false>`parameter on some of the endpoints, that was used by our internal team to check unpublished content on live sites, to make sure it displays correctly before publishing that content item.  Essentially, if `qa` was set to `True`, we would return the latest revision of that content item, regardless of whether it was published or still in draft.
 
-`/api/v2/pages/<page-id>/?sms=True`
+This parameter as now been renamed to `?return-drafts=<true-or-false>`, as this better reflects its function.
 
-`/api/v2/pages/<page-id>/?ussd=True`
+### Platforms are now Channels
+The five channels currently supported by the content repo are **Web**, **Whatsapp**, **Viber**,  **Messenger** and **SMS**. The API only returns results for one channel at a time depending on which channel is requested.
 
-`/api/v2/pages/<page-id>/?messenger=True`
-
-If no platform is provided in the query string, the API will return the web content.
-
-_If a platform has been requested but has not been enabled on the CMS no content will be returned_
-
-## Content Body Pagination
-
-For Whatsapp, Viber, SMS, USSD and Messenger, each text block in the CMS counts as 1 message. If no message index is sent in the query string, the API will return the first message. Below are examples of how to request specific messages.
-
-`/api/v2/pages/<page-id>/?whatsapp=True&message=1`
-
-`/api/v2/pages/<page-id>/?viber=True&message=4`
-
-`/api/v2/pages/<page-id>/?messenger=True&message=2`
-
-`/api/v2/pages/<page-id>/?sms=True&message=3`
-
-`/api/v2/pages/<page-id>/?ussd=True&message=5`
-
-The content body that is returned will return the indexes of the previous and next messages as well, and None if no previous or next message.
-
-## Content Pages Pagination
-
-You can paginate content pages by adding a limit and an offset. The limit is the page size, and the offset is the amount to start from. For example:
-
-`/api/v2/pages/?offset=2&limit=2` will give the second page with 2 results
-
-`/api/v2/pages/?offset=4&limit=2` will give the third page with 2 results
-
-## Content Pages Filtering
-
-`/api/v2/pages/?tag=relationships` will give all the articles that have been tagged for relationships
-
-More information about fetching content from the API can be seen [here](https://docs.wagtail.io/en/stable/advanced_topics/api/v2/usage.html)
-
-## Content page fields
-All content pages have the following fields:
+The channels can be conceptually grouped as follows:
 |Name|Description|
 |----|-----------|
-|id|The database identifier for the content page|
-|meta|The metadata for the page. See the Metadata fields section for more details|
-|title|The title of the content to display to the user. This changes depending on the channel|
-|subtitle|The subtitle to display to the user. This is only present for the web channel type|
-|body|The body of the content to show to the user. This differs depending on the channel type|
-|tags|The tags of the content page, as strings in an array. Used to organise and classify pages|
-|triggers|The keywords that should trigger this content page, as strings in an array|
-|quick_replies|(deprecated) The buttons that should be displayed with the content|
-|related_pages|A list of pages that are related to this one|
+|web|The default channel.  Uses the `Page` object for things like `title`, `subtitle` etc|
+|whatsapp|The most used channel at this point.  The CMS support for this channel is more advanced, with support for things like Standalone Whatsapp Templates, Buttons, Example Values, Images, Media, etc|
+|generics|These are channels that we have basic support for in the CMS, with no additional advanced functionality at this stage.  These include `viber`,`messenger`, `ussd` and `sms`
 
-### Metadata fields
-These are the fields that fall under the `meta` field.
-|Name|Description|
-|----|-----------|
-|type|The database model for this page, `home.ContentPage` for content pages|
-|detail_url|The API URL for this page's details|
-|html_url|The URL for the web version of this content|
-|slug|This, together with the locale, form the unique identifier for this page|
-|show_in_menus|String that's "true" or "false". Whether or not to show in menus|
-|seo_title|Title to use for SEO|
-|search_description|Description to use for SEO|
-|first_published_at|Timestamp of when this page was first published|
-|alias_of|Details of the page this is an alias of, otherwise null|
-|parent|The details of this page's parent. Contains the ID, title, and in the "meta" key the type and html URL|
-|locale|The language code for the locale of this page|
+### Channel Filtering
 
-### WhatsApp body fields
-If you've requested the WhatsApp content for the content page, the body field will contain the following fields:
-|Name|Description|
-|----|-----------|
-|message|Which number this is. Only one message is shown per request, and the `message` query parameter controls which one|
-|next_message|The message number for the next message, if there is one, else `null`|
-|previous_message|The message number for the previous message, if there is one, else `null`|
-|total_messages|The total number of WhatsApp messages present in this content page|
-|text|This object contains the content of the WhatsApp message|
-|text.value.image|The integer ID of the image linked to this message, else `null`|
-|text.value.media|The integer ID of the media linked to this message, else `null`|
-|text.value.footer|A string containing the message footer|
-|text.value.buttons|A list of objects representing buttons.|
-|text.value.buttons.type|The type of button. Can be `next_message`, `go_to_page`, or `go_to_form`|
-|text.value.buttons.value|The value of the button. Contains `title`, the button's title. For go_to_page, there's a `page` field, whose value is an integer page ID. For go_to_form, there's a `form` field, whose value is an integer form ID.`
-|text.value.message|The text of the whatsapp message|
-|text.value.document|The integer ID of the document linked to this message, else `null`|
-|text.value.list_items|(deprecated)A list of objects representing list items. Each object has a `value`, which is the text for the list item. See `list_items_v2` for the full list item values.|
-|text.value.list_title|The title of the list, used for the button that opens the list|
-|text.value.next_prompt|(deprecated)The text for the button that goes to the next message. Rather use `buttons` here|
-|text.value.example_values|For template messages, a list of examples for the variables|
-|text.value.variation_messages|A list of variations for this message. Each variation contains `profile_field` and `value`, which determines what the value of the contact's profile field should be for this variation to apply, and `message`, which is the text that should be used if the variation condition applies|
-|text.value.list_items_v2|An array of objects representing the list items. Same format as `buttons`|
-|revision|The integer ID for the revision of this content page|
-|is_whatsapp_template|A boolean that represents whether this is a whatsapp template or not|
-|whatsapp_template_name|If this is a whatsapp template, the name that was used to submit this to the Meta API|
-|whatsapp_template_category|If this is a whatsapp template, the category that this was submitted under to the Meta API|
+In the V2 API, channel filtering is handled by multiple channel-named parameters with a Boolean argument, for example `?whatsapp=True`, `?viber=True` etc.  
+In V3 it is now done via a single `channel` parameter, which takes a single `channel-name` argument, for example `?channel=whatsapp`, `?channel=viber`
 
+In order to retrieve content for a specific channel, you can use the `channel` query parameter at any of the V3 page endpoints, for example:
 
-## Next Prompts
+- `/api/v3/pages/?channel=<channel-name>`
+- `/api/v3/pages/<page-id>/?channel=<channel-name>`
+- `/api/v3/pages/<page-slug>/?channel=<channel-name>`
 
-## Triggers
+# Standalone Whatsapp Templates
 
-## Related Pages
+We have added functionality for standalone templates. This allowed us to build much more sophisticated support for templates into the CMS (e.g. variables and approval status indicators). It also simplifies the design of the ContentPages, therefore making the application more extensible and easier to maintain.
+
+## WhatsApp Templates API
+
+### Endpoints
+
+1. `GET /api/v3/whatsapptemplates/` - List all WhatsApp templates
+2. `GET /api/v3/whatsapptemplates/<id>/` - Get template by ID
+3. `GET /api/v3/whatsapptemplates/<slug>/` - Get template by slug
+
+### Query Parameters
+
+| Name | Description |
+|------|-------------|
+| `return_drafts` | If "true", returns draft versions of templates. Default is false. |
+| `slug` | Filter templates by slug (partial match) |
+| `locale` | Filter templates by locale/language code. Defaults to site's default locale. |
+| `page` | Page number for pagination |
+| `search`(deprecated)| This parameter was supported by earlier versions of the API, but has been deprecated going forward, in favour of searching via specific fields like `slug` or `title`
+
+### Response Fields
+
+| Field Name | Description |
+|------------|-------------|
+| `slug` | Unique identifier for the template |
+| `detail_url` | Full URL to access this template |
+| `locale` | Language code of the template (e.g., "en") |
+| `category` | WhatsApp template category |
+| `image` | Associated image ID (if any) |
+| `message` | The template message content |
+| `example_values` | List of example values for template variables |
+| `buttons` | List of interactive buttons configured for the template |
+| `revision` | Latest revision ID of the template |
+| `status` | Current status of the template |
+| `submission_name` | Name used for WhatsApp submission |
+| `submission_status` | Status of WhatsApp submission |
+| `submission_result` | Result of WhatsApp submission |
+
+## Content Pages API (V3)
+
+### Endpoints
+
+1. `GET /api/v3/pages/` - List all content pages
+2. `GET /api/v3/pages/<id>/` - Get page by ID
+3. `GET /api/v3/pages/<slug>/` - Get page by slug
+
+### Query Parameters
+
+| Name | Description |
+|------|-------------|
+| `return_drafts` | If "true", returns draft versions of pages |
+| `channel` | Filter by channel ("web", "whatsapp", "sms", "ussd", "messenger", "viber"). Required. |
+| `locale` | Filter by locale/language code. Defaults to site's default locale. |
+| `slug` | Filter pages by slug (partial match) |
+| `title` | Filter pages by title (partial match) |
+| `trigger` | Filter pages by trigger name |
+| `tag` | Filter pages by tag name |
+| `page` | Page number for pagination |
+
+### Response Fields
+
+| Field Name | Description |
+|------------|-------------|
+| `slug` | Unique identifier for the page |
+| `detail_url` | Full URL to access this page |
+| `locale` | Language code of the page |
+| `title` | Page title (channel-specific if specified) |
+| `subtitle` | Page subtitle |
+| `messages` | Content messages formatted for the specified channel |
+| `tags` | List of associated tags |
+| `triggers` | List of associated triggers |
+| `has_children` | Boolean indicating if the page has child pages |
+| `related_pages` | List of related pages with their slugs and titles |
+
